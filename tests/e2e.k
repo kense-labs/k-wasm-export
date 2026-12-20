@@ -12,5 +12,8 @@ fn main() {
 
     t.alive = false;
     assert(!wasm_export::call_export(t, 1, 2, 1, 2).ok);
+    t.alive = true;
+    let nf = wasm_export::call_export(t, 99, 1, 0, 0);
+    assert(!nf.ok && nf.rc == 2);
     print("E2E OK");
 }
