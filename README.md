@@ -1,6 +1,6 @@
 # k-wasm-export
 
-K1049 · 导出调用接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1049 · 导出调用接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 导出函数调用接口，校验实例存活状态、导出签名参数个数（arity）并受控返回调用值或陷阱。
 
@@ -11,7 +11,7 @@ K1049 · 导出调用接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_export;`：
 
 ```sh
-k add kense-labs/k-wasm-export --version "^0.1.0"
+k add kense-labs/k-wasm-export --version "^0.1.1"
 k lock
 k audit
 ```
