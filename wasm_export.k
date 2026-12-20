@@ -1,7 +1,7 @@
 namespace wasm_export;
 
 import std;
-import .internal.core;
+import .internal.wasm_export_core;
 
 struct ExportTable {
     alive:   bool   = true,
@@ -28,7 +28,7 @@ fn call_export(t: ExportTable&, export_id: i64, argc: i64, arg0: i64, arg1: i64)
     if !t.alive {
         return CallResult { ok: false, rc: 1, ret_val: 0 };
     }
-    let idx = core::find_export(t.ids[..], t.count, export_id);
+    let idx = wasm_export_core::find_export(t.ids[..], t.count, export_id);
     if idx < 0 {
         return CallResult { ok: false, rc: 2, ret_val: 0 };
     }
