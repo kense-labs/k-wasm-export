@@ -17,14 +17,14 @@ struct CallResult {
     ret_val: i64  = 0,
 }
 
-fn export_diagnostic(rc: i64) -> const u8[:] {
+inline fn export_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "instance trapped or terminated"; }
     if rc == 2 { return "export function not found"; }
     return "export argument arity mismatch";
 }
 
-fn call_export(t: ExportTable&, export_id: i64, argc: i64, arg0: i64, arg1: i64) -> CallResult {
+inline fn call_export(t: ExportTable&, export_id: i64, argc: i64, arg0: i64, arg1: i64) -> CallResult {
     if !t.alive {
         return CallResult { ok: false, rc: 1, ret_val: 0 };
     }
@@ -32,7 +32,7 @@ fn call_export(t: ExportTable&, export_id: i64, argc: i64, arg0: i64, arg1: i64)
     if idx < 0 {
         return CallResult { ok: false, rc: 2, ret_val: 0 };
     }
-    let exp_arity = t.arities[idx];
+    let exp_arity = t.arities[(idx) & 7];
     if exp_arity != argc {
         return CallResult { ok: false, rc: 3, ret_val: 0 };
     }
